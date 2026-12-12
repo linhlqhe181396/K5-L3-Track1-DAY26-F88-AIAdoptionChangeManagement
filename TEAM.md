@@ -3,13 +3,13 @@
 **Bắt buộc:** giữ tệp `TEAM.md` ở thư mục gốc của fork nộp bài. Liệt kê đầy đủ mọi thành viên, **bao gồm nhóm trưởng**. Thêm hoặc bớt dòng cho đúng số người thực tế; không để dòng điền mẫu trong bản nộp.
 
 - **Tên nhóm:** F88
-- **Nhóm trưởng:** …
+- **Nhóm trưởng:** Lê Quang Linh
 
 ## Thành viên
 
 | STT | Họ và tên | MSSV | Vai trò | Phân công |
 |---:|---|---|---|---|
-| 1 | … | … | Nhóm trưởng | … |
+| 1 | Lê Quang Linh | 2A202603583 | Nhóm trưởng | Tổng hợp, điều phối và nộp bài |
 | 2 | Hà Phan Đại Dương | 2A202604119 | Thành viên | Điều phối, phạm vi và memo |
 | 3 | Lê Quân Bảo | 2A202603888 | Thành viên | Chẩn đoán và bằng chứng |
 
@@ -17,11 +17,11 @@
 
 Thêm một mục cho mỗi người trong bảng, kể cả nhóm trưởng. Ghi việc thực tế đã làm, không chỉ chép lại phân công ban đầu. Không cần tạo tệp riêng cho từng người.
 
-### HoVaTen-MSSV
+### Lê Quang Linh - 2A202603583
 
-- **Công việc đã làm:** …
-- **Minh chứng:** … *(tệp, mục trong dashboard/memo hoặc commit nếu có)*
-- **Điều đã học:** …
+- **Công việc đã làm:** Phụ trách điều phối nhóm, tổng hợp các phần theo rubric và chốt phiên bản nộp.
+- **Minh chứng:** [TEAM.md](TEAM.md), repository fork của nhóm và commit nộp bài.
+- **Điều đã học:** Cần thống nhất đầu ra từng thành viên trước khi ghép dashboard và memo để đảm bảo mạch từ phạm vi, chẩn đoán, can thiệp đến đo lường và quyết định không đứt đoạn.
 
 ### Lê Quân Bảo - 2A202603888
 
