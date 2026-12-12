@@ -12,6 +12,7 @@
 | 1 | Lê Quang Linh | 2A202603583 | Nhóm trưởng | Tổng hợp, điều phối và nộp bài |
 | 2 | Hà Phan Đại Dương | 2A202604119 | Thành viên | Điều phối, phạm vi và memo |
 | 3 | Lê Quân Bảo | 2A202603888 | Thành viên | Chẩn đoán và bằng chứng |
+| 4 | Vương Quang Thắng | 2A202603855 | Thành viên | Chỉ số và luật quyết định |
 
 ## INDIVIDUAL — Đóng góp của từng thành viên
 
@@ -34,3 +35,9 @@ Thêm một mục cho mỗi người trong bảng, kể cả nhóm trưởng. Gh
 - **Công việc đã làm:** Viết phần phạm vi, xác định nhóm người dùng, mục tiêu, trách nhiệm, hai workflow W1 và W2, đơn vị quan sát và cách ghi nhận dữ liệu. Soạn memo theo năm ý yêu cầu, đề xuất quyết định Sửa có điều kiện và ghi rõ những nội dung chưa có bằng chứng hoặc chưa đo. Tạo hai tệp báo cáo theo đúng đường dẫn nộp bài và kiểm tra các liên kết nội bộ.
 - **Minh chứng:** Mục Phạm vi trong [report/dashboard-v2.md](report/dashboard-v2.md#phạm-vi) và bản memo ban đầu trong [report/decision-memo.md](report/decision-memo.md).
 - **Điều đã học:** Cần xác định rõ đầu vào, đầu ra, người kiểm tra và người nhận bàn giao cho từng workflow. Khi chưa có dữ liệu, tôi phải ghi rõ chưa đo và nêu cách kiểm tra, thay vì kết luận công cụ hiệu quả. Memo cần bám vào bằng chứng và chỉ số trong dashboard; khi dữ liệu thay đổi, quyết định cũng cần được rà soát lại.
+
+### Vương Quang Thắng - 2A202603855
+
+- **Công việc đã làm:** Xây Khối B gồm 5 chỉ số: M1 cấp sản phẩm (tỷ lệ câu trả lời AI đạt kiểm, đo trên đầu ra thô); M2–M5 cấp workflow (thời gian trung vị một ca W1, tỷ lệ ca bị chặn/chuyển thủ công, số sự cố rủi ro, tỷ lệ ca chạy qua notebook chung đúng commit). Mỗi chỉ số có công thức, đơn vị, baseline hoặc kế hoạch đo, target và ngưỡng, nguồn dữ liệu, kỳ đo, owner và hành động khi xấu. Nối A1 → M5, M2, M1 và A2 → M1, M3, M4. Viết luật Dừng/Sửa/Tiếp tục pilot/Mở rộng theo thứ tự ưu tiên M4 > M1 > M3 > M5 > M2, đặt mốc quyết định 30–60–90 và ghép vào dashboard v2.
+- **Minh chứng:** Mục "Đo lường và quyết định" trong [report/dashboard-v2.md](report/dashboard-v2.md#đo-lường-và-quyết-định): Khối B, bảng liên kết A# → M#, luật quyết định và bảng mốc.
+- **Điều đã học:** Phải tách đầu ra AI thô (M1) khỏi đầu ra sau khi người đã kiểm (M4), vì hai số này dẫn đến hai hành động khác nhau. Chưa đo thì ghi "Chưa đo" kèm người đo và ngày đo, không ghi 0. Ngưỡng phải đặt trước khi đo, và không được đổi ngưỡng để kết quả trông đạt.
