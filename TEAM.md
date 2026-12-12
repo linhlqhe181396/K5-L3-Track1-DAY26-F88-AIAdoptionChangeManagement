@@ -11,6 +11,7 @@
 |---:|---|---|---|---|
 | 1 | … | … | Nhóm trưởng | … |
 | 2 | Hà Phan Đại Dương | 2A202604119 | Thành viên | Điều phối, phạm vi và memo |
+| 3 | Lê Quân Bảo | 2A202603888 | Thành viên | Chẩn đoán và bằng chứng |
 
 ## INDIVIDUAL — Đóng góp của từng thành viên
 
@@ -21,3 +22,9 @@ Thêm một mục cho mỗi người trong bảng, kể cả nhóm trưởng. Gh
 - **Công việc đã làm:** …
 - **Minh chứng:** … *(tệp, mục trong dashboard/memo hoặc commit nếu có)*
 - **Điều đã học:** …
+
+### Lê Quân Bảo - 2A202603888
+
+- **Công việc đã làm:** Quét năm vùng (sẵn sàng, workflow, con người, tin cậy, đo lường) cho Gemini Notebook trong W1, W2. Gom bằng chứng từ repo (E1 đến E4), chọn hai nguyên nhân gốc A1, A2, ghi giới hạn và cách giải thích khác đã loại. Chọn Readiness Check cho A1 và Chuỗi kiểm soát tin cậy cho A2, chỉ ra mỗi khung đổi thiết kế ở đâu. Thiết kế hai phép đo kiểm nguyên nhân: khảo sát K1 và bộ 12 câu hỏi K2 có đáp án đối chiếu với tài liệu đề.
+- **Minh chứng:** Mục "Chẩn đoán" trong [report/dashboard-v2.md](report/dashboard-v2.md): bảng bằng chứng, bảng quét năm vùng, Khối A · Nguyên nhân gốc, lý do chọn framework, phép đo K1, K2.
+- **Điều đã học:** Tách triệu chứng khỏi nguyên nhân: "phải đọc tay nhiều tệp" là điều nhìn thấy, còn "công cụ chưa được gắn vào luồng làm bài" mới là thứ can thiệp được. Khi chưa có số đo thì ghi nhận định là giả thuyết và thiết kế phép đo để kiểm, không điền số cho đủ bảng.

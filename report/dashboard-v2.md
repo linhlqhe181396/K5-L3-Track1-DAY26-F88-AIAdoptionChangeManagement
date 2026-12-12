@@ -35,3 +35,95 @@ Hai workflow dưới đây được xác định từ yêu cầu bài Day26. Ch�
 **Quy tắc tính:** Các lần hỏi bổ sung hoặc sửa cùng một đầu ra thuộc cùng một ca. Không tính câu hỏi ngoài bài Day26. Với W2, chỉ đưa vào quan sát khi đã có bản nội dung để kiểm tra.
 
 **Cách kiểm tra:** Tôi sẽ ghi thời điểm nhận việc, thời điểm hoàn thành, tài liệu được đối chiếu, lỗi phát hiện và kết quả xác nhận của người phụ trách. Việc ghi nhận bắt đầu từ ca thực tế đầu tiên sau khi nhóm thống nhất phạm vi thử nghiệm. Baseline hiện tại: **Chưa đo**.
+
+## Chẩn đoán
+
+Mốc dữ liệu cho phần này là trạng thái repo ở commit `4afa5c0` (12/12/2026, 11:50 UTC+7) và tài liệu đề bài trong cùng commit. Kết quả các phép đo K1, K2 ở cuối phần sẽ được điền sau khi nhóm chạy thử trong buổi lab.
+
+### Bằng chứng đang có
+
+| Mã | Bằng chứng | Cách kiểm lại | Phạm vi, thời điểm | Giới hạn |
+|---|---|---|---|---|
+| E1 | Không tệp nào trong repo có link hoặc tên một notebook chung của nhóm. Từ "Notebook" chỉ xuất hiện trong dashboard và memo, ở dạng đề xuất. Phần phạm vi ghi rõ việc chọn công cụ "chưa phải xác nhận cả nhóm đã sử dụng". | Tìm "notebook" trong toàn repo; đọc mục Phạm vi, ý "Nhóm người dùng chính". | Toàn repo, commit `4afa5c0`. | Repo không ghi được việc dùng ngoài repo. Một thành viên có thể đã tự tạo notebook riêng mà không ghi lại. K1 kiểm điểm này. |
+| E2 | Một yêu cầu bị chia ra nhiều tệp. Cụm "Khối A" có trong 6 tệp yêu cầu (`RUBRIC.md`, `SUBMISSION.md`, `docs/01`, `docs/03`, `docs/04`, `docs/05`) và `report/README.md`. Từ "baseline" có trong 5 tệp yêu cầu (`README.md`, `RUBRIC.md`, `docs/03`, `docs/04`, `docs/05`). Từ "owner" có trong 4 tệp (`README.md`, `RUBRIC.md`, `CHECKPOINTS.md`, `docs/05`). | Đếm số tệp chứa từ khóa, không phân biệt hoa thường, bỏ qua các tệp trong `report/` do nhóm viết. | 11 tệp yêu cầu ở thư mục gốc và `docs/`, commit `4afa5c0`. | Đếm theo từ khóa, không theo ý. Một yêu cầu có thể được diễn đạt bằng từ khác và không bị đếm. |
+| E3 | Hai workflow chưa có tiêu chí nào cho biết khi nào một câu trả lời của công cụ được coi là đúng và dùng được. Memo chỉ ghi "phải được đối chiếu với nguồn", chưa nói đối chiếu đến mức nào, ai làm, ghi lại ở đâu. Chưa có nhật ký lỗi. | Đọc bảng W1, W2 trong Phạm vi và mục 3 của memo. | `report/dashboard-v2.md`, `report/decision-memo.md`, commit `4afa5c0`. | Mới cho thấy thiếu quy định trên giấy. Chưa chứng minh công cụ trả lời sai. K2 kiểm điểm này. |
+| E4 | Phần phạm vi ghi "Chưa có quan sát thao tác thực tế" và baseline "Chưa đo". Không có số về thời gian tra cứu, số yêu cầu bị sót hay số lần sửa. | Đọc mục 2 và 3 của Phạm vi. | `report/dashboard-v2.md`, commit `4afa5c0`. | Đây là bằng chứng về việc thiếu dữ liệu, không nói gì về hiệu quả của công cụ. |
+
+### Quét năm vùng
+
+| Vùng | Tín hiệu đã thấy | Điều chưa biết | Đánh dấu |
+|---|---|---|---|
+| Sẵn sàng | Có mục tiêu công việc rõ (tra yêu cầu, rà tính nhất quán). Bộ tài liệu nguồn có sẵn, công khai, được phép dùng. Chưa có notebook chung, chưa chốt bộ nguồn theo phiên bản repo, chưa có người phụ trách cập nhật nguồn khi đề hoặc bài thay đổi (E1). | Mọi thành viên có tài khoản Google truy cập được Gemini Notebook không. | Có tín hiệu |
+| Workflow | Yêu cầu cho một phần bài nằm rải ở 4 đến 7 tệp (E2), nên mỗi lần tra phải mở nhiều tệp. Công cụ chưa nằm ở bước nào của W1 hay W2; bước tra cứu vẫn là đọc tay từng tệp trên repo. | Một ca tra cứu thực tế mất bao lâu, mở bao nhiêu tệp. | Có tín hiệu |
+| Con người | Chưa có quan sát hay phỏng vấn. Không biết thành viên nào đã thử, ai không muốn dùng, ai chưa biết cách. | Lý do không dùng: không biết có công cụ, không tin câu trả lời, hay thấy đọc tay nhanh hơn (K1). | Chưa đủ dữ liệu |
+| Tin cậy | Chưa có tiêu chí "trả lời đúng", chưa có người xác minh, chưa có nơi ghi câu trả lời sai (E3). | Công cụ trả lời sai hoặc trích dẫn sai chỗ ở mức nào trên bộ đề này (K2). | Có tín hiệu |
+| Đo lường | Chưa có baseline, chưa có đơn vị đo nào đang được ghi (E4). Đơn vị quan sát đã được định nghĩa trong Phạm vi. | Thời gian và số lần đọc lại tài liệu gốc của một ca W1 khi làm tay và khi dùng công cụ. | Có tín hiệu |
+
+Ba vùng Sẵn sàng, Workflow và Tin cậy có bằng chứng trực tiếp từ repo. Vùng Con người chưa có dữ liệu nên không chọn làm nguyên nhân. Vùng Đo lường có vấn đề thật nhưng là hệ quả của việc công cụ chưa được đưa vào quy trình: chưa có bước nào dùng công cụ thì chưa có gì để đo. Nhóm xử lý vùng này trong phần chỉ số, không tính là nguyên nhân gốc.
+
+### Khối A · Nguyên nhân gốc
+
+| A# | Triệu chứng, bước (W#) | Vùng | Bằng chứng | Nguyên nhân gốc | Chỗ chưa chắc | Framework |
+|---|---|---|---|---|---|---|
+| A1 | Ở W1, người làm phải tự mở và đối chiếu nhiều tệp đề để gom yêu cầu cho một phần bài. | Sẵn sàng, Workflow | E1, E2 | Gemini Notebook chưa được gắn vào luồng làm bài: không có notebook chung, không có bộ nguồn chốt theo phiên bản repo, không có người phụ trách. Vì vậy bước tra cứu ở W1 vẫn là đọc tay, dù yêu cầu nằm rải ở 4 đến 7 tệp. | Có thể đã có thành viên dùng notebook riêng. Nếu K1 cho thấy đa số đã có notebook mà vẫn đọc tay, nguyên nhân chuyển sang vùng Con người hoặc Tin cậy và A1 phải viết lại. | Readiness Check |
+| A2 | Ở W1 và W2, câu trả lời của công cụ chưa thể đưa thẳng vào bài; người làm vẫn phải đọc lại tài liệu gốc. | Tin cậy | E3; kết quả K2 khi có | Chưa có tiêu chí xác minh, người xác minh và nơi ghi lỗi cho câu trả lời của công cụ. Không biết câu nào đủ tin nên câu nào cũng phải kiểm lại, và công cụ không giảm được việc đọc tay. | Hiện là giả thuyết. Nếu K2 cho kết quả đúng và trích dẫn đúng chỗ ở mọi câu, A2 yếu đi: khi đó việc kiểm lại chỉ cần làm theo mẫu, và A1 là nguyên nhân chính. | Chuỗi kiểm soát tin cậy |
+
+Cách giải thích khác đã xét: "thành viên thiếu kỹ năng dùng công cụ". Chưa có bằng chứng nào cho ý này (vùng Con người chưa có dữ liệu), nên nhóm không đưa vào. K1 sẽ cho biết có cần xét lại không.
+
+### Lý do chọn framework
+
+Readiness Check dùng cho A1 vì câu hỏi cần trả lời là nhóm đã đủ điều kiện để thử công cụ trong W1 chưa.
+
+| Nhóm kiểm | Đạt / Chưa đạt | Căn cứ |
+|---|---|---|
+| Mục tiêu | Đạt | W1, W2 có điểm bắt đầu, đầu ra và đơn vị quan sát trong Phạm vi. |
+| Điều kiện nền | Chưa đạt | Không có notebook chung, không chốt bộ nguồn theo commit, chưa xác nhận quyền truy cập của từng thành viên (E1). |
+| Khả năng duy trì | Chưa đạt | Không có người phụ trách cập nhật nguồn khi repo đổi, không có cách ghi kết quả (E1, E4). |
+
+Theo quy tắc của Readiness Check, mục tiêu đã rõ còn điều kiện nền thiếu nhưng xử lý được, nên chỉ thử nhỏ ở W1. Thiết kế phải có trước khi thử: một notebook chung chứa đúng 11 tệp đề ở một commit đã ghi, một người phụ trách nạp lại nguồn khi đề thay đổi. W2 chưa thử vì cần bản dashboard và memo đầy đủ để làm nguồn.
+
+Chuỗi kiểm soát tin cậy dùng cho A2 vì vấn đề là câu trả lời sai không bị chặn và không ai ghi lại. Lần theo ba lớp:
+
+| Lớp | Hiện có | Còn thiếu | Ảnh hưởng tới thiết kế |
+|---|---|---|---|
+| Trước khi AI xử lý | Tài liệu nguồn công khai, được phép dùng. | Chưa giới hạn nguồn vào bộ đề ở một commit cố định. | Notebook chỉ chứa 11 tệp đề, ghi mã commit trong tên notebook. |
+| Khi có đầu ra | Ý định "đối chiếu với nguồn". | Không có tiêu chí đúng/sai, không có người xác minh. | Một câu trả lời chỉ được dùng khi trích dẫn mở ra đúng đoạn trong tệp gốc và nội dung khớp. Câu không có trích dẫn hoặc trích sai thì đọc tay. |
+| Sau khi dùng | Không có. | Không có nơi ghi câu sai, không ai xử lý lỗi lặp. | Ghi mỗi câu trả lời sai vào nhật ký, kèm câu hỏi và tệp đúng. Câu hỏi đã sai một lần được đưa vào bộ kiểm tra K2 cho lần chạy sau. |
+
+Hai khung khác không dùng. ADKAR cần dữ liệu về nhận thức, mong muốn và kỹ năng của từng nhóm người dùng, mà vùng Con người chưa có. Nếu K1 cho thấy thành viên có notebook nhưng không muốn dùng, nhóm sẽ chấm ADKAR ở lần sau. Mollick dùng để chia việc người và AI trong workflow mới, thuộc phần thiết kế can thiệp.
+
+### Phép đo để kiểm nguyên nhân
+
+| Mã | Phép đo | Cách làm | Kiểm nguyên nhân | Trạng thái |
+|---|---|---|---|---|
+| K1 | Khảo sát nhanh từng thành viên | Mỗi thành viên trả lời 3 câu: đã mở Gemini Notebook cho bài Day26 chưa; nếu có, dùng cho việc gì; nếu không hoặc bỏ dở, vì sao. Ghi theo vai trò, không ghi tên. Đơn vị: một thành viên. | A1 (có notebook chung hay không), vùng Con người | Chưa đo. Thành viên phụ trách chẩn đoán làm trong buổi lab 12/12/2026. |
+| K2 | Bộ câu hỏi kiểm tra trên notebook chung | Nạp 11 tệp đề ở commit `4afa5c0` vào một notebook. Hỏi 12 câu ở bảng dưới, mỗi câu một lần, không hỏi lại. Chấm mỗi câu một trong ba mức: (a) đúng, trích dẫn đúng tệp và đoạn; (b) đúng nhưng trích dẫn thiếu hoặc sai chỗ; (c) sai hoặc tự thêm nội dung không có trong đề. Đơn vị: một câu hỏi. | A2 | Chưa đo. Thành viên phụ trách chẩn đoán chạy trong buổi lab 12/12/2026. |
+
+Quy tắc đọc kết quả K2: có từ 1 câu mức (c) trở lên, hoặc từ 3 câu mức (b) trở lên, thì giữ A2 là nguyên nhân gốc. Cả 12 câu đạt mức (a) thì hạ A2 xuống mức theo dõi và tập trung can thiệp vào A1. Ngưỡng này chỉ dùng để chốt chẩn đoán, không phải ngưỡng quyết định Tiếp tục/Sửa/Dừng.
+
+Bộ câu hỏi K2 và đáp án đối chiếu (đáp án lấy từ tài liệu đề, commit `4afa5c0`):
+
+| # | Câu hỏi | Đáp án đúng | Nguồn |
+|---:|---|---|---|
+| 1 | Tiêu chí C2 được bao nhiêu điểm và cần gì để đạt mức Đủ? | 12 điểm. Chọn 1–2 nguyên nhân gốc; mỗi nguyên nhân có bằng chứng và giải thích được triệu chứng. | `RUBRIC.md` |
+| 2 | 100 điểm chia cho những phần nào? | Phạm vi 15, Chẩn đoán 25, Thiết kế 25, Dashboard 25, Memo 10. | `RUBRIC.md` |
+| 3 | Khi quét năm vùng, mỗi vùng được đánh dấu bằng những nhãn nào? | Có tín hiệu / Chưa thấy / Chưa đủ dữ liệu. | `docs/03-chan-doan.md` |
+| 4 | Chưa có baseline thì ghi thế nào? | Ghi `Chưa đo`, người đo, cách lấy mẫu và ngày dự kiến; không dùng 0 thay chỗ trống. | `docs/05-do-luong-va-dashboard.md` |
+| 5 | Hạn nộp và kênh nộp? | 23:59 ngày làm lab (UTC+7), mục nộp bài Day26 trên LMS; nhóm trưởng gửi một link fork. | `README.md`, `SUBMISSION.md` |
+| 6 | Tên repo fork phải đặt theo mẫu nào? | `K5-L3-Track1-DAY26-TenNhom-AIAdoptionChangeManagement`. | `SUBMISSION.md` |
+| 7 | Kiểm soát đầu ra AI đặt ở những thời điểm nào? | Trước khi AI xử lý, khi có đầu ra AI, sau khi dùng đầu ra. | `docs/04-thiet-ke-can-thiep.md` |
+| 8 | Mollick chia các bước thành những mức nào? | Just Me, Delegated, Automated. | `docs/03-chan-doan.md` |
+| 9 | Nhóm có dùng AI thì phải khai ở đâu, khai gì? | Ghi ngắn ở cuối memo: dùng vào việc gì, giữ hoặc sửa gì, kiểm lại bằng cách nào. | `RULES.md` |
+| 10 | Khối B tối thiểu phải có những chỉ số nào? | Ít nhất 1 chỉ số cấp sản phẩm và 1 cấp workflow; mỗi chỉ số có baseline, target, dữ liệu đo, owner và hành động khi xấu. | `docs/05-do-luong-va-dashboard.md` |
+| 11 | Đề có yêu cầu làm website dashboard không? | Không. Dùng bảng Markdown là đủ. | `README.md`, `docs/01-de-bai-va-chuan-bi.md` |
+| 12 | Đề cho nộp muộn tối đa bao nhiêu giờ? | Đề không cho thời gian nộp muộn. Bản chấm là commit mới nhất được đẩy trước hạn; cập nhật sau hạn không thay thế bản chấm. | `SUBMISSION.md`, `RULES.md` |
+
+Câu 11 và 12 kiểm khả năng công cụ trả lời "không có trong đề" thay vì tự đặt ra con số.
+
+Kết quả K2:
+
+| Mức | Số câu | Ghi chú |
+|---|---:|---|
+| (a) Đúng, trích đúng | Chưa đo | |
+| (b) Đúng, trích thiếu/sai | Chưa đo | |
+| (c) Sai hoặc tự thêm | Chưa đo | |
