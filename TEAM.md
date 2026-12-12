@@ -2,7 +2,7 @@
 
 **Bắt buộc:** giữ tệp `TEAM.md` ở thư mục gốc của fork nộp bài. Liệt kê đầy đủ mọi thành viên, **bao gồm nhóm trưởng**. Thêm hoặc bớt dòng cho đúng số người thực tế; không để dòng điền mẫu trong bản nộp.
 
-- **Tên nhóm:** …
+- **Tên nhóm:** F88
 - **Nhóm trưởng:** …
 
 ## Thành viên
@@ -10,7 +10,7 @@
 | STT | Họ và tên | MSSV | Vai trò | Phân công |
 |---:|---|---|---|---|
 | 1 | … | … | Nhóm trưởng | … |
-| 2 | … | … | … | … |
+| 2 | Hà Phan Đại Dương | 2A202604119 | Thành viên | Điều phối, phạm vi và memo |
 
 ## INDIVIDUAL — Đóng góp của từng thành viên
 
