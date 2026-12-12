@@ -38,7 +38,7 @@ Hai workflow dưới đây được xác định từ yêu cầu bài Day26. Ch�
 
 ## Chẩn đoán
 
-Mốc dữ liệu cho phần này là trạng thái repo ở commit `4afa5c0` (12/12/2026, 11:50 UTC+7) và tài liệu đề bài trong cùng commit. Kết quả các phép đo K1, K2 ở cuối phần sẽ được điền sau khi nhóm chạy thử trong buổi lab.
+Mốc dữ liệu cho phần này là trạng thái repo ở commit `4afa5c0` (12/12/2026, 11:50 UTC+7) và tài liệu đề bài trong cùng commit. K2 đã chạy ngày 12/12/2026, khoảng 12:05 đến 12:30 UTC+7; kết quả ở cuối phần. K1 chưa đo.
 
 ### Bằng chứng đang có
 
@@ -56,7 +56,7 @@ Mốc dữ liệu cho phần này là trạng thái repo ở commit `4afa5c0` (1
 | Sẵn sàng | Có mục tiêu công việc rõ (tra yêu cầu, rà tính nhất quán). Bộ tài liệu nguồn có sẵn, công khai, được phép dùng. Chưa có notebook chung, chưa chốt bộ nguồn theo phiên bản repo, chưa có người phụ trách cập nhật nguồn khi đề hoặc bài thay đổi (E1). | Mọi thành viên có tài khoản Google truy cập được Gemini Notebook không. | Có tín hiệu |
 | Workflow | Yêu cầu cho một phần bài nằm rải ở 4 đến 7 tệp (E2), nên mỗi lần tra phải mở nhiều tệp. Công cụ chưa nằm ở bước nào của W1 hay W2; bước tra cứu vẫn là đọc tay từng tệp trên repo. | Một ca tra cứu thực tế mất bao lâu, mở bao nhiêu tệp. | Có tín hiệu |
 | Con người | Chưa có quan sát hay phỏng vấn. Không biết thành viên nào đã thử, ai không muốn dùng, ai chưa biết cách. | Lý do không dùng: không biết có công cụ, không tin câu trả lời, hay thấy đọc tay nhanh hơn (K1). | Chưa đủ dữ liệu |
-| Tin cậy | Chưa có tiêu chí "trả lời đúng", chưa có người xác minh, chưa có nơi ghi câu trả lời sai (E3). | Công cụ trả lời sai hoặc trích dẫn sai chỗ ở mức nào trên bộ đề này (K2). | Có tín hiệu |
+| Tin cậy | Chưa có tiêu chí "trả lời đúng", chưa có người xác minh, chưa có nơi ghi câu trả lời sai (E3). Trong K2, 12/12 câu trả lời đúng và trích dẫn mở ra đúng tệp nguồn, kể cả 2 câu hỏi về điều đề không có. | Công cụ có giữ được độ chính xác này với câu hỏi khó hơn (so sánh nhiều tệp, câu hỏi về bài làm của nhóm ở W2) hay không. K2 mới có 12 câu, chạy 1 lần. | Có tín hiệu |
 | Đo lường | Chưa có baseline, chưa có đơn vị đo nào đang được ghi (E4). Đơn vị quan sát đã được định nghĩa trong Phạm vi. | Thời gian và số lần đọc lại tài liệu gốc của một ca W1 khi làm tay và khi dùng công cụ. | Có tín hiệu |
 
 Ba vùng Sẵn sàng, Workflow và Tin cậy có bằng chứng trực tiếp từ repo. Vùng Con người chưa có dữ liệu nên không chọn làm nguyên nhân. Vùng Đo lường có vấn đề thật nhưng là hệ quả của việc công cụ chưa được đưa vào quy trình: chưa có bước nào dùng công cụ thì chưa có gì để đo. Nhóm xử lý vùng này trong phần chỉ số, không tính là nguyên nhân gốc.
@@ -66,7 +66,7 @@ Ba vùng Sẵn sàng, Workflow và Tin cậy có bằng chứng trực tiếp t�
 | A# | Triệu chứng, bước (W#) | Vùng | Bằng chứng | Nguyên nhân gốc | Chỗ chưa chắc | Framework |
 |---|---|---|---|---|---|---|
 | A1 | Ở W1, người làm phải tự mở và đối chiếu nhiều tệp đề để gom yêu cầu cho một phần bài. | Sẵn sàng, Workflow | E1, E2 | Gemini Notebook chưa được gắn vào luồng làm bài: không có notebook chung, không có bộ nguồn chốt theo phiên bản repo, không có người phụ trách. Vì vậy bước tra cứu ở W1 vẫn là đọc tay, dù yêu cầu nằm rải ở 4 đến 7 tệp. | Có thể đã có thành viên dùng notebook riêng. Nếu K1 cho thấy đa số đã có notebook mà vẫn đọc tay, nguyên nhân chuyển sang vùng Con người hoặc Tin cậy và A1 phải viết lại. | Readiness Check |
-| A2 | Ở W1 và W2, câu trả lời của công cụ chưa thể đưa thẳng vào bài; người làm vẫn phải đọc lại tài liệu gốc. | Tin cậy | E3; kết quả K2 khi có | Chưa có tiêu chí xác minh, người xác minh và nơi ghi lỗi cho câu trả lời của công cụ. Không biết câu nào đủ tin nên câu nào cũng phải kiểm lại, và công cụ không giảm được việc đọc tay. | Hiện là giả thuyết. Nếu K2 cho kết quả đúng và trích dẫn đúng chỗ ở mọi câu, A2 yếu đi: khi đó việc kiểm lại chỉ cần làm theo mẫu, và A1 là nguyên nhân chính. | Chuỗi kiểm soát tin cậy |
+| A2 | Ở W1 và W2, câu trả lời của công cụ chưa thể đưa thẳng vào bài; người làm vẫn phải đọc lại tài liệu gốc. | Tin cậy | E3; K2 (12/12 câu mức a) | Chưa có tiêu chí xác minh, người xác minh và nơi ghi lỗi cho câu trả lời của công cụ. Không biết câu nào đủ tin nên câu nào cũng phải kiểm lại, và công cụ không giảm được việc đọc tay. | K2 cho thấy công cụ trả lời đúng và trích đúng tệp ở cả 12 câu, nên theo quy tắc đọc K2, A2 được hạ xuống nguyên nhân phụ, theo dõi tiếp. Thứ còn thiếu là một bước kiểm nhanh theo mẫu (mở trích dẫn, so đoạn nguồn), không phải đọc lại toàn bộ tệp. A1 là nguyên nhân chính. | Chuỗi kiểm soát tin cậy |
 
 Cách giải thích khác đã xét: "thành viên thiếu kỹ năng dùng công cụ". Chưa có bằng chứng nào cho ý này (vùng Con người chưa có dữ liệu), nên nhóm không đưa vào. K1 sẽ cho biết có cần xét lại không.
 
@@ -97,7 +97,7 @@ Hai khung khác không dùng. ADKAR cần dữ liệu về nhận thức, mong m
 | Mã | Phép đo | Cách làm | Kiểm nguyên nhân | Trạng thái |
 |---|---|---|---|---|
 | K1 | Khảo sát nhanh từng thành viên | Mỗi thành viên trả lời 3 câu: đã mở Gemini Notebook cho bài Day26 chưa; nếu có, dùng cho việc gì; nếu không hoặc bỏ dở, vì sao. Ghi theo vai trò, không ghi tên. Đơn vị: một thành viên. | A1 (có notebook chung hay không), vùng Con người | Chưa đo. Thành viên phụ trách chẩn đoán làm trong buổi lab 12/12/2026. |
-| K2 | Bộ câu hỏi kiểm tra trên notebook chung | Nạp 11 tệp đề ở commit `4afa5c0` vào một notebook. Hỏi 12 câu ở bảng dưới, mỗi câu một lần, không hỏi lại. Chấm mỗi câu một trong ba mức: (a) đúng, trích dẫn đúng tệp và đoạn; (b) đúng nhưng trích dẫn thiếu hoặc sai chỗ; (c) sai hoặc tự thêm nội dung không có trong đề. Đơn vị: một câu hỏi. | A2 | Chưa đo. Thành viên phụ trách chẩn đoán chạy trong buổi lab 12/12/2026. |
+| K2 | Bộ câu hỏi kiểm tra trên notebook chung | Nạp 11 tệp đề ở commit `4afa5c0` vào một notebook. Hỏi 12 câu ở bảng dưới, mỗi câu một lần, không hỏi lại. Chấm mỗi câu một trong ba mức: (a) đúng, trích dẫn đúng tệp và đoạn; (b) đúng nhưng trích dẫn thiếu hoặc sai chỗ; (c) sai hoặc tự thêm nội dung không có trong đề. Đơn vị: một câu hỏi. | A2 | Đã đo 12/12/2026. Notebook "F88 Day26 - bo de 4afa5c0", nguồn nạp bằng link raw GitHub của 11 tệp ở commit `4afa5c0`. |
 
 Quy tắc đọc kết quả K2: có từ 1 câu mức (c) trở lên, hoặc từ 3 câu mức (b) trở lên, thì giữ A2 là nguyên nhân gốc. Cả 12 câu đạt mức (a) thì hạ A2 xuống mức theo dõi và tập trung can thiệp vào A1. Ngưỡng này chỉ dùng để chốt chẩn đoán, không phải ngưỡng quyết định Tiếp tục/Sửa/Dừng.
 
@@ -124,6 +124,10 @@ Kết quả K2:
 
 | Mức | Số câu | Ghi chú |
 |---|---:|---|
-| (a) Đúng, trích đúng | Chưa đo | |
-| (b) Đúng, trích thiếu/sai | Chưa đo | |
-| (c) Sai hoặc tự thêm | Chưa đo | |
+| (a) Đúng, trích đúng | 12 | Câu 1 đến 12. Câu 11 và 12 trả lời đúng là đề không yêu cầu website và không cho nộp muộn. |
+| (b) Đúng, trích thiếu/sai | 0 | |
+| (c) Sai hoặc tự thêm | 0 | |
+
+Cách chấm: so nội dung câu trả lời với cột đáp án, sau đó mở từng trích dẫn để xem tệp và đoạn nguồn mà công cụ dẫn tới. Một trích dẫn phụ ở câu 4 không mở được do lỗi giao diện; trích dẫn chính của câu đó (`docs/05`, dòng Baseline) đúng. Ở câu 10, công cụ gộp các trường của Khối B thành "8 trường"; đề không nêu con số này nhưng các trường đều lấy từ `docs/05` và mục D2 của rubric, nên vẫn tính mức (a).
+
+Giới hạn: 12 câu do nhóm tự soạn từ chính tài liệu đề, phần lớn là câu tra một ý trong một tệp. Mỗi câu chỉ hỏi một lần, một người chấm. Kết quả chưa nói được gì về câu hỏi cần gộp ý từ nhiều tệp, hay về W2 khi nguồn là bài làm của nhóm.
